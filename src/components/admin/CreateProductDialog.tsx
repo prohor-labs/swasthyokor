@@ -291,7 +291,9 @@ export function CreateProductDialog({
                   id="prod-unit"
                   className="w-full h-10 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium"
                 >
-                  <SelectValue placeholder="ইউনিট নির্বাচন করুন" />
+                  <SelectValue placeholder="ইউনিট নির্বাচন করুন">
+                    {getProductUnitLabel(rootUnit)}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -357,7 +359,10 @@ export function CreateProductDialog({
                   id="prod-collection"
                   className="w-full h-10 rounded-lg sm:rounded-xl text-xs sm:text-sm"
                 >
-                  <SelectValue placeholder="কালেকশন নির্বাচন করুন" />
+                  <SelectValue placeholder="কালেকশন নির্বাচন করুন">
+                    {collections.find((c) => c.id === collectionId)?.title ||
+                      "কালেকশন নেই"}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -387,7 +392,11 @@ export function CreateProductDialog({
                   id="prod-coupon"
                   className="w-full h-10 rounded-lg sm:rounded-xl text-xs sm:text-sm"
                 >
-                  <SelectValue />
+                  <SelectValue>
+                    {allowCoupons === "true"
+                      ? "কুপন প্রযোজ্য (সক্রিয়)"
+                      : "কুপন বন্ধ (নিষ্ক্রিয়)"}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -415,7 +424,11 @@ export function CreateProductDialog({
                   id="prod-preorder"
                   className="w-full h-10 rounded-lg sm:rounded-xl text-xs sm:text-sm bg-background"
                 >
-                  <SelectValue />
+                  <SelectValue>
+                    {isPreOrder === "true"
+                      ? "প্রি-অর্ডার চালু (Pre-Order)"
+                      : "সাধারণ বিক্রি (ইন-স্টক)"}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
