@@ -67,11 +67,21 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             ) : null}
           </Link>
 
-          {/* Dynamic Discount Badge if compareAtPrice is configured in DB */}
-          {savings > 0 && (
-            <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 rounded-lg bg-rose-600 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-black text-white shadow-xs">
-              ৳{savings.toLocaleString("bn-BD")} ছাড়
+          {/* Dynamic Discount / Pre-Order / Out-of-stock Badge */}
+          {product.isPreOrder ? (
+            <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 rounded-lg bg-amber-500 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-black text-white shadow-xs">
+              প্রি-অর্ডার
             </div>
+          ) : !product.availableForSale ? (
+            <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 rounded-lg bg-zinc-700 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-black text-white shadow-xs">
+              স্টকে নেই
+            </div>
+          ) : (
+            savings > 0 && (
+              <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 rounded-lg bg-rose-600 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-black text-white shadow-xs">
+                ৳{savings.toLocaleString("bn-BD")} ছাড়
+              </div>
+            )
           )}
         </div>
 
@@ -115,10 +125,22 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           <Button
             render={<Link href={`/product/${product.handle}`} />}
             size="sm"
-            className="w-full rounded-lg sm:rounded-xl bg-emerald-600 font-bold text-white text-xs sm:text-sm hover:bg-emerald-700 shadow-xs h-9 sm:h-10 cursor-pointer"
+            className={`w-full rounded-lg sm:rounded-xl font-bold text-white text-xs sm:text-sm shadow-xs h-9 sm:h-10 cursor-pointer ${
+              product.isPreOrder
+                ? "bg-amber-600 hover:bg-amber-700"
+                : !product.availableForSale
+                  ? "bg-zinc-500 hover:bg-zinc-600"
+                  : "bg-emerald-600 hover:bg-emerald-700"
+            }`}
           >
             <ShoppingBag className="size-3.5 sm:size-4 shrink-0" />
-            <span>অর্ডার করুন</span>
+            <span>
+              {product.isPreOrder
+                ? "প্রি-অর্ডার করুন"
+                : !product.availableForSale
+                  ? "স্টকে নেই"
+                  : "অর্ডার করুন"}
+            </span>
           </Button>
         </div>
       </div>

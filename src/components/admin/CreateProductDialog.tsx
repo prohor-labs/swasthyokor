@@ -42,6 +42,8 @@ export function CreateProductDialog({
   const [selectedCollectionId, setSelectedCollectionId] = useState<string>("");
   const [totalStock, setTotalStock] = useState<number>(100);
   const [allowCoupons, setAllowCoupons] = useState<string>("true");
+  const [isPreOrder, setIsPreOrder] = useState<string>("false");
+  const [preOrderNote, setPreOrderNote] = useState<string>("");
 
   const getAutoPackStock = (amt: number | undefined, stock: number) => {
     if (!amt || amt <= 0 || stock <= 0) return 0;
@@ -186,6 +188,8 @@ export function CreateProductDialog({
     formData.set("unit", rootUnit);
     formData.set("collectionId", selectedCollectionId);
     formData.set("allowCoupons", allowCoupons);
+    formData.set("isPreOrder", isPreOrder);
+    formData.set("preOrderNote", preOrderNote);
 
     if (formattedVariants.length > 0) {
       formData.set("price", formattedVariants[0].price);
@@ -393,6 +397,52 @@ export function CreateProductDialog({
                 </SelectContent>
               </Select>
             </Field>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3 rounded-xl border border-amber-500/30 bg-amber-500/5">
+            <Field>
+              <FieldLabel
+                htmlFor="prod-preorder"
+                className="text-xs sm:text-sm font-semibold text-foreground/90"
+              >
+                প্রি-অর্ডার স্ট্যাটাস
+              </FieldLabel>
+              <Select
+                value={isPreOrder}
+                onValueChange={(val) => setIsPreOrder(val ?? "false")}
+              >
+                <SelectTrigger
+                  id="prod-preorder"
+                  className="w-full h-10 rounded-lg sm:rounded-xl text-xs sm:text-sm bg-background"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="false">সাধারণ বিক্রি (ইন-স্টক)</SelectItem>
+                    <SelectItem value="true">প্রি-অর্ডার চালু (Pre-Order)</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+
+            {isPreOrder === "true" && (
+              <Field>
+                <FieldLabel
+                  htmlFor="prod-preorder-note"
+                  className="text-xs sm:text-sm font-semibold text-foreground/90"
+                >
+                  সম্ভাব্য ডেলিভারি সময় / নোট
+                </FieldLabel>
+                <Input
+                  id="prod-preorder-note"
+                  value={preOrderNote}
+                  onChange={(e) => setPreOrderNote(e.target.value)}
+                  placeholder="যেমন: ২০ ডিসেম্বর থেকে ডেলিভারি শুরু"
+                  className="h-10 text-xs sm:text-sm px-3 rounded-lg sm:rounded-xl bg-background"
+                />
+              </Field>
+            )}
           </div>
 
           {/* ──── Variant / Pack Sizes Section ──── */}

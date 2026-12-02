@@ -65,6 +65,8 @@ export const products = pgTable(
     tags: jsonb("tags").$type<string[]>().notNull().default([]),
     availableForSale: boolean("available_for_sale").notNull().default(true),
     allowCoupons: boolean("allow_coupons").notNull().default(true),
+    isPreOrder: boolean("is_pre_order").notNull().default(false),
+    preOrderNote: text("pre_order_note"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

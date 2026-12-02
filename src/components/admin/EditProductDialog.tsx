@@ -54,6 +54,8 @@ export interface EditProductItem {
   imageUrl?: string;
   available: boolean;
   allowCoupons?: boolean;
+  isPreOrder?: boolean;
+  preOrderNote?: string | null;
   variants?: ProductVariantItem[];
 }
 
@@ -111,6 +113,12 @@ export function EditProductDialog({
   const [allowCoupons, setAllowCoupons] = useState<string>(
     product.allowCoupons !== false ? "true" : "false",
   );
+  const [isPreOrder, setIsPreOrder] = useState<string>(
+    product.isPreOrder ? "true" : "false",
+  );
+  const [preOrderNote, setPreOrderNote] = useState<string>(
+    product.preOrderNote || "",
+  );
 
   const getInitialVariants = (
     unitToUse: ProductUnit,
@@ -165,6 +173,8 @@ export function EditProductDialog({
       setSelectedCollectionId(product.collectionId || "");
       setAvailableForSale(product.available ? "true" : "false");
       setAllowCoupons(product.allowCoupons !== false ? "true" : "false");
+      setIsPreOrder(product.isPreOrder ? "true" : "false");
+      setPreOrderNote(product.preOrderNote || "");
       setVariants(getInitialVariants(u, stock));
       setError(null);
     }
@@ -277,6 +287,8 @@ export function EditProductDialog({
     formData.set("collectionId", selectedCollectionId);
     formData.set("availableForSale", availableForSale);
     formData.set("allowCoupons", allowCoupons);
+    formData.set("isPreOrder", isPreOrder);
+    formData.set("preOrderNote", preOrderNote);
 
     if (formattedVariants.length > 0) {
       formData.set("price", formattedVariants[0].price);
@@ -515,6 +527,52 @@ export function EditProductDialog({
                 </SelectContent>
               </Select>
             </Field>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3 rounded-xl border border-amber-500/30 bg-amber-500/5">
+            <Field>
+              <FieldLabel
+                htmlFor={`prod-preorder-${product.id}`}
+                className="text-xs sm:text-sm font-semibold text-foreground/90"
+              >
+                প্রি-অর্ডার স্ট্যাটাস
+              </FieldLabel>
+              <Select
+                value={isPreOrder}
+                onValueChange={(val) => setIsPreOrder(val ?? "false")}
+              >
+                <SelectTrigger
+                  id={`prod-preorder-${product.id}`}
+                  className="w-full h-10 rounded-lg sm:rounded-xl text-xs sm:text-sm bg-background"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="false">সাধারণ বিক্রি (ইন-স্টক)</SelectItem>
+                    <SelectItem value="true">প্রি-অর্ডার চালু (Pre-Order)</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+
+            {isPreOrder === "true" && (
+              <Field>
+                <FieldLabel
+                  htmlFor={`prod-preorder-note-${product.id}`}
+                  className="text-xs sm:text-sm font-semibold text-foreground/90"
+                >
+                  সম্ভাব্য ডেলিভারি সময় / নোট
+                </FieldLabel>
+                <Input
+                  id={`prod-preorder-note-${product.id}`}
+                  value={preOrderNote}
+                  onChange={(e) => setPreOrderNote(e.target.value)}
+                  placeholder="যেমন: ২০ ডিসেম্বর থেকে ডেলিভারি শুরু"
+                  className="h-10 text-xs sm:text-sm px-3 rounded-lg sm:rounded-xl bg-background"
+                />
+              </Field>
+            )}
           </div>
 
           {/* ──── Variant / Pack Sizes Section ──── */}

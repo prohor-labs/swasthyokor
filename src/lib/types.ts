@@ -324,6 +324,8 @@ export type Product = {
   tags: string[];
   availableForSale: boolean;
   allowCoupons?: boolean;
+  isPreOrder?: boolean;
+  preOrderNote?: string;
   brand?: string;
   productType?: string;
   deliveryInfo?: string;

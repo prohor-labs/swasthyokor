@@ -86,6 +86,8 @@ export async function createProductAction(formData: FormData) {
     const now = new Date();
 
     const allowCoupons = formData.get("allowCoupons") !== "false";
+    const isPreOrder = formData.get("isPreOrder") === "true";
+    const preOrderNote = (formData.get("preOrderNote") as string)?.trim() || null;
 
     await db.insert(products).values({
       id,
@@ -94,6 +96,8 @@ export async function createProductAction(formData: FormData) {
       description,
       shortDescription,
       allowCoupons,
+      isPreOrder,
+      preOrderNote,
       createdAt: now,
       updatedAt: now,
     });
@@ -213,6 +217,8 @@ export async function updateProductAction(formData: FormData) {
       (formData.get("shortDescription") as string)?.trim() || null;
     const availableForSale = formData.get("availableForSale") === "true";
     const allowCoupons = formData.get("allowCoupons") !== "false";
+    const isPreOrder = formData.get("isPreOrder") === "true";
+    const preOrderNote = (formData.get("preOrderNote") as string)?.trim() || null;
     const collectionId = (formData.get("collectionId") as string) || null;
     const variantsJson = formData.get("variants") as string;
 
@@ -229,6 +235,8 @@ export async function updateProductAction(formData: FormData) {
         shortDescription,
         availableForSale,
         allowCoupons,
+        isPreOrder,
+        preOrderNote,
         updatedAt: now,
       })
       .where(eq(products.id, id));

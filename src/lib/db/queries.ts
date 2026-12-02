@@ -52,11 +52,13 @@ function money(amount: number, currencyCode = DEFAULT_CURRENCY) {
 }
 
 function toProduct(row: ProductRow): Product {
+  const isPreOrder = row.isPreOrder ?? false;
   const variants = row.variants.map((variant) => ({
     id: variant.id,
     title: variant.title,
     availableForSale:
-      variant.availableForSale && (variant.inventoryQuantity ?? 15) > 0,
+      isPreOrder ||
+      (variant.availableForSale && (variant.inventoryQuantity ?? 15) > 0),
     inventoryQuantity: variant.inventoryQuantity ?? 15,
     unit: variant.unit ?? "packet",
     selectedOptions: variant.selectedOptions,
@@ -114,8 +116,10 @@ function toProduct(row: ProductRow): Product {
         ? `<p>${row.description.replace(/\r\n/g, "\n").replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br/>")}</p>`
         : undefined),
     tags: row.tags,
-    availableForSale: row.availableForSale && hasInStockVariant,
+    availableForSale: isPreOrder || (row.availableForSale && hasInStockVariant),
     allowCoupons: row.allowCoupons ?? true,
+    isPreOrder,
+    preOrderNote: row.preOrderNote || undefined,
     rating,
     reviewCount,
     category: firstCollection

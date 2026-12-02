@@ -86,12 +86,14 @@ export function ProductDescription({ product }: { product: Product }) {
       ?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const isPreOrder = Boolean(product.isPreOrder);
   const isAvailable =
-    product.availableForSale &&
-    (variant?.availableForSale ?? true) &&
-    (variant?.inventoryQuantity ?? 15) > 0;
-  const stockQuantity = variant?.inventoryQuantity ?? 15;
-  const isLowStock = isAvailable && stockQuantity <= 5;
+    isPreOrder ||
+    (product.availableForSale &&
+      (variant?.availableForSale ?? true) &&
+      (variant?.inventoryQuantity ?? 15) > 0);
+  const stockQuantity = isPreOrder ? 99 : (variant?.inventoryQuantity ?? 15);
+  const isLowStock = !isPreOrder && isAvailable && stockQuantity <= 5;
 
   return (
     <>
@@ -106,28 +108,34 @@ export function ProductDescription({ product }: { product: Product }) {
             <span
               className={cn(
                 "font-bold flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px]",
-                !isAvailable
-                  ? "bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400 border border-rose-200 dark:border-rose-900"
-                  : isLowStock
-                    ? "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400 border border-amber-200 dark:border-amber-900 animate-pulse"
-                    : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900",
+                isPreOrder
+                  ? "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400 border border-amber-200 dark:border-amber-900"
+                  : !isAvailable
+                    ? "bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400 border border-rose-200 dark:border-rose-900"
+                    : isLowStock
+                      ? "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400 border border-amber-200 dark:border-amber-900 animate-pulse"
+                      : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900",
               )}
             >
               <span
                 className={cn(
                   "size-2 rounded-full",
-                  !isAvailable
-                    ? "bg-rose-500"
-                    : isLowStock
-                      ? "bg-amber-500"
-                      : "bg-emerald-500 animate-pulse",
+                  isPreOrder
+                    ? "bg-amber-500 animate-pulse"
+                    : !isAvailable
+                      ? "bg-rose-500"
+                      : isLowStock
+                        ? "bg-amber-500"
+                        : "bg-emerald-500 animate-pulse",
                 )}
               />
-              {!isAvailable
-                ? "স্টক শেষ"
-                : isLowStock
-                  ? `⚡ মাত্র ${stockQuantity}টি বাকি আছে!`
-                  : `ইন স্টক (${stockQuantity}টি স্টকে আছে)`}
+              {isPreOrder
+                ? "প্রি-অর্ডার চলছে"
+                : !isAvailable
+                  ? "স্টক শেষ"
+                  : isLowStock
+                    ? `⚡ মাত্র ${stockQuantity}টি বাকি আছে!`
+                    : `ইন স্টক (${stockQuantity}টি স্টকে আছে)`}
             </span>
           </div>
 
@@ -197,6 +205,17 @@ export function ProductDescription({ product }: { product: Product }) {
           </div>
         </div>
 
+        {/* ──── Pre-Order Notice Banner ──── */}
+        {isPreOrder && (
+          <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 sm:p-3.5 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+            <p className="font-bold">📦 প্রি-অর্ডার পণ্য</p>
+            <p className="mt-0.5 text-xs opacity-90">
+              {product.preOrderNote ||
+                "এটি একটি প্রি-অর্ডার পণ্য। অর্ডার কনফার্ম করার পর নির্ধারিত সময়ে ডেলিভারি করা হবে।"}
+            </p>
+          </div>
+        )}
+
         {/* ──── Section 2: Variant Selector ──── */}
         <VariantSelector
           options={product.options}
@@ -250,11 +269,17 @@ export function ProductDescription({ product }: { product: Product }) {
           <Button
             render={
               <Link href={`/checkout/${product.handle}?quantity=${quantity}`}>
-                সরাসরি অর্ডার করুন — ৳{totalPrice.toLocaleString("bn-BD")}
+                {isPreOrder ? "প্রি-অর্ডার করুন" : "সরাসরি অর্ডার করুন"} — ৳
+                {totalPrice.toLocaleString("bn-BD")}
               </Link>
             }
             size="lg"
-            className="w-full rounded-xl bg-emerald-600 text-sm sm:text-base font-bold text-white shadow-md hover:bg-emerald-500 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:cursor-not-allowed h-12"
+            className={cn(
+              "w-full rounded-xl text-sm sm:text-base font-bold text-white shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all disabled:cursor-not-allowed h-12",
+              isPreOrder
+                ? "bg-amber-600 hover:bg-amber-500"
+                : "bg-emerald-600 hover:bg-emerald-500",
+            )}
             disabled={!isAvailable}
           />
 
@@ -405,7 +430,8 @@ export function ProductDescription({ product }: { product: Product }) {
             <Button
               render={
                 <Link href={`/checkout/${product.handle}?quantity=${quantity}`}>
-                  সরাসরি অর্ডার — ৳{totalPrice.toLocaleString("bn-BD")}
+                  {isPreOrder ? "প্রি-অর্ডার" : "সরাসরি অর্ডার"} — ৳
+                  {totalPrice.toLocaleString("bn-BD")}
                 </Link>
               }
               size="lg"
