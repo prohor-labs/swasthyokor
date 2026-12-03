@@ -464,8 +464,8 @@ export function EditProductDialog({
                   className="w-full h-10 rounded-lg sm:rounded-xl text-xs sm:text-sm"
                 >
                   <SelectValue placeholder="কালেকশন নির্বাচন করুন">
-                    {collections.find((c) => c.id === collectionId)?.title ||
-                      "কালেকশন নেই"}
+                    {collections.find((c) => c.id === selectedCollectionId)
+                      ?.title || "কালেকশন নেই"}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
