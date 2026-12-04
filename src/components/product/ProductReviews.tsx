@@ -54,10 +54,12 @@ function StarIcon({
 }
 
 export function ProductReviews({
+  productId,
   productTitle,
   productHandle,
   initialReviews = [],
 }: {
+  productId: string;
   productTitle: string;
   productHandle?: string;
   initialReviews?: Review[];
@@ -103,12 +105,12 @@ export function ProductReviews({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!comment.trim() || !user || !productHandle) return;
+    if (!comment.trim() || !user || !productId) return;
 
     setIsSubmitting(true);
     try {
       const formData = new FormData();
-      formData.set("productHandle", productHandle);
+      formData.set("productId", productId);
       formData.set("rating", String(newRating));
       formData.set("comment", comment.trim());
 

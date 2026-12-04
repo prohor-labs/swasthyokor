@@ -223,6 +223,7 @@ export default async function ProductPage(props: {
 
         {/* Customer Reviews & Ratings Section */}
         <ProductReviews
+          productId={product.id}
           productTitle={product.title}
           productHandle={product.handle}
           initialReviews={formattedReviews}
