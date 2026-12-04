@@ -171,31 +171,6 @@ export default function MobileMenu({
 
             <Separator className="bg-border/60" />
 
-            {/* Categories */}
-            <div>
-              <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-1">
-                ক্যাটাগরি
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {categories.map((category) => {
-                  const Icon = getCategoryIcon(category.handle);
-                  return (
-                    <Link
-                      key={category.id}
-                      href={category.href}
-                      onClick={closeMobileMenu}
-                      className="flex items-center gap-2 rounded-xl border border-border/70 bg-muted/30 p-2.5 text-xs font-semibold text-foreground/90 transition-all hover:border-emerald-500/40 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30"
-                    >
-                      <Icon className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span className="line-clamp-1">{category.title}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-
-            <Separator className="bg-border/60" />
-
             {/* User Account / Orders */}
             <div>
               <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-1">
