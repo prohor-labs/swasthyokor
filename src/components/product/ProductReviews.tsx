@@ -107,11 +107,12 @@ export function ProductReviews({
 
     setIsSubmitting(true);
     try {
-      const res = await submitReviewAction({
-        productHandle,
-        rating: newRating,
-        comment: comment.trim(),
-      });
+      const formData = new FormData();
+      formData.set("productHandle", productHandle);
+      formData.set("rating", String(newRating));
+      formData.set("comment", comment.trim());
+
+      const res = await submitReviewAction(formData);
 
       if (res.success && res.review) {
         const newRev: Review = {
