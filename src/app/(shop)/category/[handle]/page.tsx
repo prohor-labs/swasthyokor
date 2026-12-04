@@ -66,31 +66,6 @@ export default async function CategoryDetailPage(props: {
                 "সেরা মানের ও খাঁটি উপাদানে প্রস্তুত স্বাস্থ্যকর পণ্য সম্ভার।"}
             </p>
           </div>
-
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-              মোট {products.length}টি পণ্য
-            </span>
-          </div>
-        </div>
-
-        {/* Quick Category Switcher Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pt-2 [scrollbar-width:none]">
-          <Link
-            href="/category"
-            className="flex-none rounded-full px-3 py-1 text-xs font-semibold bg-muted text-muted-foreground hover:bg-muted/80"
-          >
-            সব ক্যাটাগরি
-          </Link>
-          {otherCategories.map((cat) => (
-            <Link
-              key={cat.handle}
-              href={`/category/${cat.handle}`}
-              className="flex-none rounded-full px-3 py-1 text-xs font-semibold bg-muted/60 text-muted-foreground hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300 transition-colors"
-            >
-              {cat.title}
-            </Link>
-          ))}
         </div>
       </div>
 
