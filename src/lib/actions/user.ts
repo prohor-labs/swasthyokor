@@ -15,10 +15,10 @@ export async function submitReviewAction(formData: FormData) {
       5,
       Math.max(1, Number(formData.get("rating") || 5)),
     );
-    const title = (formData.get("title") as string)?.trim() || "";
     const comment = (formData.get("comment") as string)?.trim() || "";
-    const authorName =
+    const userName =
       (formData.get("authorName") as string)?.trim() || user?.name || "গ্রাহক";
+    const userAvatar = user?.avatarUrl || null;
 
     if (!productId) {
       return { success: false, error: "পণ্য আইডি প্রয়োজন।" };
@@ -31,10 +31,10 @@ export async function submitReviewAction(formData: FormData) {
         id,
         productId,
         userId: user?.id || null,
+        userName,
+        userAvatar,
         rating,
-        title,
         comment,
-        authorName,
       })
       .returning();
 
